@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aptitude practice | CampusReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="aptitude">
+  <div class="app-shell">
+    <aside class="sidebar"><a class="brand sidebar-brand" href="index.html"><span class="brand-mark">C</span> CampusReady</a><p class="sidebar-label">WORKSPACE</p><nav class="side-nav"><a href="dashboard.html">⌂ <span>Overview</span></a><a class="active" href="aptitude.html">◉ <span>Aptitude practice</span></a><a href="coding.html">⌘ <span>Coding practice</span></a><a href="interview.html">◇ <span>Interview prep</span></a><a href="mock-test.html">▤ <span>Mock tests</span></a><a href="progress.html">↗ <span>My progress</span></a><a class="admin-only hidden" href="admin.html">⚙ <span>Admin dashboard</span></a></nav><div class="sidebar-bottom"><button class="side-logout nav-logout" type="button">↪ <span>Log out</span></button></div></aside>
+    <main class="main-content"><header class="app-topbar"><div><span class="breadcrumb">Workspace / Practice</span><h1>Aptitude practice</h1></div><div class="user-chip"><span class="avatar">C</span><span class="topbar-user-name">Student</span></div></header>
+      <section class="page-intro"><div><p class="eyebrow">BUILD YOUR FOUNDATIONS</p><h2>Practice one question at a time</h2><p>Choose an area. Your score and explanations will appear after you submit.</p></div><label class="filter-label">Practice category<select id="aptitude-category"><option>Quantitative aptitude</option><option>Logical reasoning</option><option>Verbal ability</option></select></label></section>
+      <section class="panel question-panel" id="practice-panel"><div id="question-content"><div class="empty-state">Loading questions…</div></div><div class="question-controls"><button class="button button-secondary" id="question-prev" type="button">← Previous</button><span id="question-position">—</span><button class="button button-secondary" id="question-next" type="button">Next →</button><button class="button hidden" id="question-submit" type="button">Submit answers</button></div><p id="practice-message" class="form-message" role="status"></p></section>
+      <section class="panel hidden" id="practice-result"><div class="panel-heading"><div><p class="eyebrow">PRACTICE COMPLETE</p><h2>Your result</h2></div></div><div id="result-summary"></div><div id="result-review" class="review-list"></div><a class="button" href="progress.html">View all progress</a></section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">PAST PRACTICE</p><h2>Recent attempts</h2></div></div><div class="table-wrap"><table><thead><tr><th>Category</th><th>Score</th><th>Accuracy</th><th>Date</th></tr></thead><tbody id="practice-history"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+    </main>
+  </div>
+</body>
+</html>

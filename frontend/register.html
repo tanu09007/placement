@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | CampusReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="auth-page" data-page="register">
+  <main class="auth-shell">
+    <a class="brand auth-brand" href="index.html"><span class="brand-mark">C</span> CampusReady</a>
+    <section class="auth-card">
+      <a class="back-link" href="index.html">← Back to home</a>
+      <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+      <h1>Create a student account</h1>
+      <p class="muted">Save your work and follow your progress as you prepare.</p>
+      <form id="register-form" class="form-stack">
+        <label>Full name<input name="fullName" type="text" autocomplete="name" required minlength="2" maxlength="80" placeholder="Your full name"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@college.edu"></label>
+        <div class="form-row">
+          <label>Department <span class="optional">(optional)</span><input name="department" type="text" maxlength="100" placeholder="e.g. Computer Applications"></label>
+          <label>College <span class="optional">(optional)</span><input name="college" type="text" maxlength="150" placeholder="College name"></label>
+        </div>
+        <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"><small>Use at least 8 characters.</small></label>
+        <button class="button button-full" type="submit">Create account</button>
+        <p class="form-message" id="register-message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+    </section>
+    <p class="auth-footnote">Registration creates a student account. Admin accounts are created separately by the site owner.</p>
+  </main>
+</body>
+</html>

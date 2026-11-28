@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock tests | CampusReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="mock-tests">
+  <div class="app-shell"><aside class="sidebar"><a class="brand sidebar-brand" href="index.html"><span class="brand-mark">C</span> CampusReady</a><p class="sidebar-label">WORKSPACE</p><nav class="side-nav"><a href="dashboard.html">⌂ <span>Overview</span></a><a href="aptitude.html">◉ <span>Aptitude practice</span></a><a href="coding.html">⌘ <span>Coding practice</span></a><a href="interview.html">◇ <span>Interview prep</span></a><a class="active" href="mock-test.html">▤ <span>Mock tests</span></a><a href="progress.html">↗ <span>My progress</span></a><a class="admin-only hidden" href="admin.html">⚙ <span>Admin dashboard</span></a></nav><div class="sidebar-bottom"><button class="side-logout nav-logout" type="button">↪ <span>Log out</span></button></div></aside>
+    <main class="main-content"><header class="app-topbar"><div><span class="breadcrumb">Workspace / Assessment</span><h1>Mock tests</h1></div><div class="user-chip"><span class="avatar">C</span><span class="topbar-user-name">Student</span></div></header>
+      <section class="page-intro"><div><p class="eyebrow">PRACTICE UNDER PRESSURE</p><h2>Take a timed mock test</h2><p>Answers are scored on the server. You can leave a question unanswered.</p></div></section>
+      <section id="mock-test-list" class="test-grid"><div class="panel empty-state">Loading available tests…</div></section>
+      <section class="panel hidden" id="mock-test-run"><div class="test-heading"><div><p class="eyebrow">MOCK TEST IN PROGRESS</p><h2 id="test-title">Test</h2></div><div class="timer-box"><small>TIME LEFT</small><strong id="test-timer">--:--</strong></div></div><p id="test-description" class="muted"></p><div id="test-question"></div><div class="question-controls"><button class="button button-secondary" id="test-prev" type="button">← Previous</button><span id="test-position">—</span><button class="button button-secondary" id="test-next" type="button">Next →</button><button class="button" id="test-submit" type="button">Submit test</button></div><p id="test-message" class="form-message" role="status"></p></section>
+      <section class="panel hidden" id="mock-result"><div class="panel-heading"><div><p class="eyebrow">TEST COMPLETE</p><h2>Your result</h2></div></div><div id="mock-result-content"></div><a class="button" href="progress.html">View progress</a></section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR HISTORY</p><h2>Previous attempts</h2></div></div><div class="table-wrap"><table><thead><tr><th>Test</th><th>Score</th><th>Accuracy</th><th>Date</th></tr></thead><tbody id="mock-history"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section>
+    </main>
+  </div>
+</body>
+</html>

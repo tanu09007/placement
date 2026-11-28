@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | CampusReady</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body data-page="admin">
+  <div class="app-shell"><aside class="sidebar"><a class="brand sidebar-brand" href="index.html"><span class="brand-mark">C</span> CampusReady</a><p class="sidebar-label">ADMINISTRATION</p><nav class="side-nav"><a href="dashboard.html">⌂ <span>Student view</span></a><a class="active" href="admin.html">⚙ <span>Admin overview</span></a></nav><div class="sidebar-bottom"><button class="side-logout nav-logout" type="button">↪ <span>Log out</span></button></div></aside>
+    <main class="main-content"><header class="app-topbar"><div><span class="breadcrumb">Administration / Overview</span><h1>Admin dashboard</h1></div><div class="user-chip"><span class="avatar">A</span><span class="topbar-user-name">Admin</span></div></header>
+      <section class="page-intro"><div><p class="eyebrow">PLATFORM OVERVIEW</p><h2>Manage preparation content</h2><p>Statistics are calculated from the database. Content changes are saved immediately.</p></div></section>
+      <p class="form-message" id="admin-message" role="status" aria-live="polite"></p>
+      <section class="stats-grid admin-stats"><article class="stat-card"><span class="stat-label">Registered students</span><strong id="admin-stat-students">—</strong></article><article class="stat-card"><span class="stat-label">Aptitude questions</span><strong id="admin-stat-questions">—</strong></article><article class="stat-card"><span class="stat-label">Coding problems</span><strong id="admin-stat-coding">—</strong></article><article class="stat-card"><span class="stat-label">Interview questions</span><strong id="admin-stat-interviews">—</strong></article><article class="stat-card"><span class="stat-label">Mock tests</span><strong id="admin-stat-tests">—</strong></article><article class="stat-card"><span class="stat-label">Test attempts</span><strong id="admin-stat-attempts">—</strong></article></section>
+      <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONTENT LIBRARY</p><h2>Manage questions and preparation content</h2></div></div><div class="admin-tabs"><button type="button" class="admin-tab active" data-admin-tab="questions">Aptitude questions</button><button type="button" class="admin-tab" data-admin-tab="coding">Coding problems</button><button type="button" class="admin-tab" data-admin-tab="interviews">Interview questions</button><button type="button" class="admin-tab" data-admin-tab="tests">Mock tests</button></div>
+        <div class="admin-workspace">
+          <div class="admin-list-column"><div id="admin-content-list" class="admin-record-list"><p class="empty-state">Loading content…</p></div></div>
+          <div class="admin-form-column"><h3 id="admin-form-title">Add aptitude question</h3>
+            <form id="admin-content-form" class="form-stack">
+              <input type="hidden" name="recordId">
+              <div class="admin-fields" data-form-kind="questions">
+                <label>Question<input name="questionText" required maxlength="2000"></label>
+                <label>Option 1<input name="option0" required maxlength="300"></label><label>Option 2<input name="option1" required maxlength="300"></label><label>Option 3<input name="option2" required maxlength="300"></label><label>Option 4<input name="option3" required maxlength="300"></label>
+                <div class="form-row"><label>Correct option<select name="correctAnswer"><option value="0">Option 1</option><option value="1">Option 2</option><option value="2">Option 3</option><option value="3">Option 4</option></select></label><label>Category<select name="category"><option>Quantitative aptitude</option><option>Logical reasoning</option><option>Verbal ability</option></select></label></div>
+                <label>Difficulty<select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Explanation<textarea name="explanation" rows="3" maxlength="2000"></textarea></label>
+              </div>
+              <div class="admin-fields hidden" data-form-kind="coding">
+                <label>Title<input name="title" required maxlength="160"></label><label>Problem description<textarea name="description" rows="4" required maxlength="10000"></textarea></label><label>Input format<textarea name="inputFormat" rows="2" maxlength="3000"></textarea></label><label>Output format<textarea name="outputFormat" rows="2" maxlength="3000"></textarea></label><label>Constraints<textarea name="constraints" rows="2" maxlength="3000"></textarea></label><label>Sample input<textarea name="sampleInput" rows="2" maxlength="3000"></textarea></label><label>Sample output<textarea name="sampleOutput" rows="2" maxlength="3000"></textarea></label><div class="form-row"><label>Difficulty<select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>Topic<input name="topic" required maxlength="80"></label></div>
+              </div>
+              <div class="admin-fields hidden" data-form-kind="interviews">
+                <label>Question<textarea name="question" rows="3" required maxlength="2000"></textarea></label><label>Suggested answer / notes<textarea name="answer" rows="4" maxlength="8000"></textarea></label><div class="form-row"><label>Category<select name="category"><option value="technical">Technical</option><option value="HR">HR</option></select></label><label>Difficulty<select name="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select></label></div><label>Topic<input name="topic" required maxlength="100" placeholder="e.g. Databases, Teamwork"></label>
+              </div>
+              <div class="admin-fields hidden" data-form-kind="tests">
+                <label>Test title<input name="title" required maxlength="160"></label><label>Description<textarea name="description" rows="3" maxlength="2000"></textarea></label><label>Question IDs<input name="questionIds" required placeholder="Paste question IDs separated by commas"><small>Create questions first. Find their IDs in the question list.</small></label><label>Duration (minutes)<input name="duration" type="number" min="1" max="300" required></label><label class="checkbox-label"><input name="isActive" type="checkbox" checked> Make this test available to students</label>
+              </div>
+              <div class="form-row"><button class="button" type="submit" id="admin-save-button">Save content</button><button class="button button-secondary hidden" type="button" id="admin-cancel-edit">Cancel edit</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><p class="eyebrow">STUDENT ACCOUNTS</p><h2>Recently registered</h2></div></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Joined</th></tr></thead><tbody id="admin-students"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section><section class="panel"><div class="panel-heading"><div><p class="eyebrow">ASSESSMENTS</p><h2>Recent test attempts</h2></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Test</th><th>Score</th><th>Date</th></tr></thead><tbody id="admin-attempts"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></section></div>
+    </main>
+  </div>
+</body>
+</html>
