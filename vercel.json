@@ -1,19 +1,14 @@
 {
   "version": 2,
   "outputDirectory": "frontend",
-  "functions": {
-    "api/index.js": {
-      "maxDuration": 30
-    }
-  },
   "rewrites": [
     {
       "source": "/api",
-      "destination": "/api/index?__path=/api"
+      "destination": "https://placement-98g6.onrender.com/api"
     },
     {
       "source": "/api/:path*",
-      "destination": "/api/index?__path=/api/:path*"
+      "destination": "https://placement-98g6.onrender.com/api/:path*"
     }
   ]
 }

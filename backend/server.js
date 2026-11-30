@@ -10,10 +10,25 @@ const connectDB = require("./config/db");
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || "http://127.0.0.1:5500";
+const CLIENT_URLS = [...new Set(
+  [CLIENT_URL, "https://placement-ecniebj8e-tanu09007.vercel.app"]
+    .flatMap((value) => value.split(","))
+    .map((value) => value.trim().replace(/\/$/, ""))
+    .filter(Boolean),
+)];
 
 app.disable("x-powered-by");
 if (!process.env.VERCEL) {
-  app.use(cors({ origin: CLIENT_URL, credentials: true }));
+  app.use(cors({
+    origin(origin, callback) {
+      if (!origin || CLIENT_URLS.includes(origin.replace(/\/$/, ""))) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error("Origin is not allowed by CORS"));
+    },
+    credentials: true,
+  }));
 }
 app.use(express.json({ limit: "100kb" }));
 app.use(express.urlencoded({ extended: false, limit: "100kb" }));
