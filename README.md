@@ -40,7 +40,7 @@ A beginner-friendly full-stack placement preparation portal built with plain HTM
    CLIENT_URL=http://127.0.0.1:5500
    ```
 
-   `DB_NAME` is optional if the database name is already present in `MONGO_URI`. Set `CLIENT_URL` to the exact origin you use for the frontend if you run it using VS Code Live Server. When using the Express-served frontend at port 5000, opening the page on that same origin avoids cross-origin configuration.
+   `DB_NAME` is optional if the database name is already present in `MONGO_URI`. Set `CLIENT_URL` to the exact local frontend origin.
 
 4. Start the server:
 
@@ -61,7 +61,7 @@ A beginner-friendly full-stack placement preparation portal built with plain HTM
 
 6. Open `http://127.0.0.1:5500` in your browser. The backend health endpoint is `http://127.0.0.1:5000/api/health`.
 
-The frontend's Fetch API sends requests to `http://127.0.0.1:5000/api` and includes the HTTP-only session cookie. Express only serves APIs; it does not serve the frontend files. Keep the hostname consistent between the frontend and API—for example, use `127.0.0.1` for both rather than mixing it with `localhost`. If you change the frontend port or origin, update `CLIENT_URL` in `backend/.env` to that exact origin and restart the backend.
+When using the local frontend server on port 5500, its Fetch API sends requests to `http://127.0.0.1:5000/api` and includes the HTTP-only session cookie. Express only serves APIs; it does not serve frontend files. Keep the hostname consistent between the frontend and API—for example, use `127.0.0.1` for both rather than mixing it with `localhost`. If you change the local frontend port or origin, update `CLIENT_URL` in `backend/.env` to that exact origin and restart the backend.
 
 ## Create the first admin
 
@@ -105,3 +105,19 @@ All private routes require the HTTP-only session cookie.
 - Admin CRUD routes require the admin role. Public account creation always creates a student.
 - Coding submissions are stored as text only. Do not run student code in the web server.
 - For deployment, use HTTPS, a strong unique JWT secret, a restricted Atlas network policy, and the exact deployed frontend origin in `CLIENT_URL`.
+
+## Deploy to Vercel
+
+The repository is configured as one Vercel project: Vercel publishes the static files from `frontend/` and routes `/api/*` to the Express serverless function in `api/index.js`. Production frontend requests use the same-origin `/api` path. Local development continues to use ports 5500 and 5000.
+
+1. Import `tanu09007/placement` from the Vercel dashboard and keep the project root at the repository root.
+2. Select **Other** as the framework preset, leave the build command empty, and set the output directory to `frontend` (the committed `vercel.json` also sets this).
+3. Before deploying, add these environment variables in **Project Settings → Environment Variables** for Production (and Preview if needed):
+   - `MONGO_URI`: the Atlas connection URI.
+   - `DB_NAME`: the Atlas database name, if it is not already in the URI.
+   - `JWT_SECRET`: a new, unique production secret with at least 32 characters. Do not reuse the development secret.
+   - `NODE_ENV`: `production`.
+4. Configure MongoDB Atlas Network Access to allow the Vercel deployment to connect. Use a restricted network policy where possible; do not put Atlas credentials in frontend files or GitHub.
+5. Deploy from Vercel. Open the assigned deployment URL and verify `/api/health`, registration, login and logout over HTTPS.
+
+Vercel environment variable values are not stored in this repository. For a custom domain or a separately hosted frontend, additional CORS and cookie-domain configuration is required; the included setup expects the frontend and API to share one Vercel origin.

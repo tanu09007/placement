@@ -1,6 +1,9 @@
 (function () {
   const host = window.location.hostname || "127.0.0.1";
-  const apiBase = `${window.location.protocol === "https:" ? "https:" : "http:"}//${host}:5000/api`;
+  const isLocalFrontend = window.location.port === "5500";
+  const apiBase = isLocalFrontend
+    ? `${window.location.protocol}//${host}:5000/api`
+    : "/api";
 
   async function api(path, options = {}) {
     const request = {
