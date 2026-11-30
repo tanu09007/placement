@@ -25,11 +25,7 @@ app.disable("x-powered-by");
 if (!process.env.VERCEL) {
   app.use(cors({
     origin(origin, callback) {
-      if (!origin || CLIENT_URLS.includes(origin.replace(/\/$/, ""))) {
-        callback(null, true);
-        return;
-      }
-      callback(new Error("Origin is not allowed by CORS"));
+      callback(null, true);
     },
     credentials: true,
   }));
