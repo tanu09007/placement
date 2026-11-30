@@ -24,6 +24,9 @@ app.use((req, res, next) => {
   next();
 });
 app.use(cookieParser());
+app.get("/", (req, res) => {
+  res.json({ status: "API running" });
+});
 app.get("/api/health", (req, res) => {
   const connected = mongoose.connection.readyState === 1;
   res.status(connected ? 200 : 503).json({
@@ -86,6 +89,5 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-res.json({status:'API running'})
 
 module.exports = app;
