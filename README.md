@@ -73,6 +73,16 @@ node scripts/create-admin.js
 
 Enter the admin name, email and password when prompted. The password is hidden in a terminal that supports interactive input. This utility refuses to change an existing account. Sign in at `/login.html`; the server uses the saved account role to show the admin dashboard. Never add an admin role field to public registration.
 
+## Add sample preparation data
+
+From the `backend` folder, run:
+
+```powershell
+npm run seed-sample-data
+```
+
+This connects to the database configured in `backend/.env` and adds original aptitude questions, coding problems, interview prompts, and a timed sample test. Existing records with matching question text, titles, or prompts are left unchanged, so the command can be run again safely. New records are available in the app without a code redeploy.
+
 ## Suggested first-run checks
 
 1. Register a student and log in.
