@@ -2,8 +2,8 @@
   const host = window.location.hostname || "127.0.0.1";
   const isLocalFrontend = window.location.port === "5500";
   const apiBase = isLocalFrontend
-    ? `${window.location.protocol}//${host}:5000/api`
-    : "/api";
+  ? `${window.location.protocol}//${host}:5000/api`
+  : "https://placement-98g6.onrender.com/api";
 
   async function api(path, options = {}) {
     const request = {
